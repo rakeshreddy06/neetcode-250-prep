@@ -19,16 +19,16 @@ Welcome to my personal **NeetCode 250** study notebook! Every problem includes:
 | 2 | [LC #219 — Contains Duplicate II](./01-sliding-window/lc-219-contains-duplicate-ii.md) | Sliding Window (Fixed) | Easy | ✅ Learned | 2026-12-09 | 2026-12-16 |
 | 3 | [LC #3 — Longest Substring Without Repeating Characters](./01-sliding-window/lc-3-longest-substring-without-repeating-characters.md) | Sliding Window (Variable) | Medium | ✅ Learned | 2026-12-07 | 2026-12-12 |
 | 4 | [LC #424 — Longest Repeating Character Replacement](./01-sliding-window/lc-424-longest-repeating-character-replacement.md) | Sliding Window (Variable + Freq Map) | Medium | ✅ Solved | 2026-12-07 | 2026-12-12 |
-| 5 | [LC #567 — Permutation in String](./01-sliding-window/lc-567-permutation-in-string.md) | Sliding Window (Fixed + Freq Map) | Medium | ✅ Solved | 2026-12-07 | 2026-12-12 |
-| 6 | [LC #209 — Minimum Size Subarray Sum](./01-sliding-window/lc-209-minimum-size-subarray-sum.md) | Sliding Window (Variable — Minimize) | Medium | ✅ Solved | 2026-12-07 | 2026-12-12 |
+| 5 | [LC #567 — Permutation in String](./01-sliding-window/lc-567-permutation-in-string.md) | Sliding Window (Fixed + Freq Map) | Medium | ✅ Solved | 2026-12-17 | 2026-12-20 |
+| 6 | [LC #209 — Minimum Size Subarray Sum](./01-sliding-window/lc-209-minimum-size-subarray-sum.md) | Sliding Window (Variable — Minimize) | Medium | ✅ Solved | 2026-12-17 | 2026-12-20 |
 | 7 | [LC #658 — Find K Closest Elements](./01-sliding-window/lc-658-find-k-closest-elements.md) | Sliding Window / Two Pointers | Medium | ✅ Learned | 2026-12-13 | 2026-12-18 |
 | 8 | [LC #704 — Binary Search](./02-binary-search/lc-704-binary-search.md) | Binary Search (Classic) | Easy | ✅ Solved | 2026-12-13 | 2026-12-16 |
 | 9 | [LC #74 — Search a 2D Matrix](./02-binary-search/lc-74-search-a-2d-matrix.md) | Binary Search (Virtual 1D Index) | Medium | ✅ Learned | 2026-12-13 | 2026-12-18 |
 | 10 | [LC #153 — Find Minimum in Rotated Sorted Array](./02-binary-search/lc-153-find-minimum-in-rotated-sorted-array.md) | Binary Search (Rotated / Squeeze to 1) | Medium | ✅ Solved | 2026-12-13 | 2026-12-16 |
 | 11 | [LC #33 — Search in Rotated Sorted Array](./02-binary-search/lc-33-search-in-rotated-sorted-array.md) | Binary Search (Rotated / Clean Half) | Medium | ✅ Solved | 2026-12-13 | 2026-12-16 |
-| 12 | [LC #981 — Time Based Key-Value Store](./02-binary-search/lc-981-time-based-key-value-store.md) | HashMap + Binary Search (Last Valid) | Medium | ✅ Solved | 2026-12-14 | 2026-12-17 |
+| 12 | [LC #981 — Time Based Key-Value Store](./02-binary-search/lc-981-time-based-key-value-store.md) | HashMap + Binary Search (Last Valid) | Medium | ✅ Solved | 2026-12-17 | 2026-12-23 |
 | 13 | [LC #875 — Koko Eating Bananas](./02-binary-search/lc-875-koko-eating-bananas.md) | Binary Search on the Answer | Medium | 🟨 In Progress | 2026-12-10 | 2026-12-11 |
-| 14 | [LC #1011 — Capacity To Ship Packages Within D Days](./02-binary-search/lc-1011-capacity-to-ship-packages-within-d-days.md) | Binary Search on the Answer | Medium | 🟨 In Progress | 2026-12-15 | 2026-12-15 |
+| 14 | [LC #1011 — Capacity To Ship Packages Within D Days](./02-binary-search/lc-1011-capacity-to-ship-packages-within-d-days.md) | Binary Search on the Answer | Medium | ✅ Solved | 2026-12-17 | 2026-12-20 |
 
 ---
 
