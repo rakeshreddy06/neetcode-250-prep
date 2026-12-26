@@ -24,6 +24,25 @@ Cut 4:   [  1 number  ]   (DONE!)
 
 ---
 
+## 📚 Problems Solved (12)
+
+| # | Problem | Sub-Pattern | Difficulty |
+| :-: | --- | --- | :-: |
+| 1 | [LC #704 — Binary Search](./lc-704-binary-search.md) | Classic | Easy |
+| 2 | [LC #35 — Search Insert Position](./lc-35-search-insert-position.md) | Lower Bound / Insert Index | Easy |
+| 3 | [LC #374 — Guess Number Higher or Lower](./lc-374-guess-number-higher-or-lower.md) | Interactive API / Range | Easy |
+| 4 | [LC #69 — Sqrt(x)](./lc-69-sqrtx.md) | Answer Space (`Last YES`) | Easy |
+| 5 | [LC #74 — Search a 2D Matrix](./lc-74-search-a-2d-matrix.md) | Virtual 1D Index | Medium |
+| 6 | [LC #153 — Find Minimum in Rotated Sorted Array](./lc-153-find-minimum-in-rotated-sorted-array.md) | Rotated / Squeeze to 1 | Medium |
+| 7 | [LC #33 — Search in Rotated Sorted Array](./lc-33-search-in-rotated-sorted-array.md) | Rotated / Clean Half | Medium |
+| 8 | [LC #81 — Search in Rotated Sorted Array II](./lc-81-search-in-rotated-sorted-array-ii.md) | Rotated + Duplicates | Medium |
+| 9 | [LC #981 — Time Based Key-Value Store](./lc-981-time-based-key-value-store.md) | HashMap + Last Valid | Medium |
+| 10 | [LC #875 — Koko Eating Bananas](./lc-875-koko-eating-bananas.md) | Answer Space (`First YES`) | Medium |
+| 11 | [LC #1011 — Capacity To Ship Packages Within D Days](./lc-1011-capacity-to-ship-packages-within-d-days.md) | Answer Space (`First YES`) | Medium |
+| 12 | [LC #410 — Split Array Largest Sum](./lc-410-split-array-largest-sum.md) | Answer Space (`First YES`) | Hard |
+
+---
+
 ## 🔍 Binary Search vs. Sliding Window
 
 | Clue | Sliding Window | Binary Search |
