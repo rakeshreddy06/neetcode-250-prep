@@ -35,4 +35,4 @@ Maintain separate progress records in this folder as learning occurs: topic, evi
 Weekly target: 45-minute blind case study, no hints during assessment. Evaluate requirements, estimation, API/data model, architecture, scaling, reliability, trade-offs and communication on a 0–2 rubric (0 missing, 1 partial, 2 independently justified). Record observed gaps and next practice separately; debrief after the mock. Adjust cadence to understanding.
 
 ## Starting state
-No system design mastery recorded in this workspace yet. Begin with client/server fundamentals and adapt based on demonstrated understanding.
+No system design mastery recorded yet. Resume from the next focus in [progress.json](./progress.json). Use [concept-journal.md](./concept-journal.md) for demonstrated concepts. After verified changes to progress, run `python3 scripts/prep.py sync` from repository root to refresh the shared dashboard.
