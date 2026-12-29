@@ -1,7 +1,9 @@
 # **AGENTS (LeetCode Sprint Playbook)**
 
 Single source of truth for how every LeetCode problem, review, mock, and retro is run.
-State lives strictly in `progress/tracker.json` (managed via `scripts/prep.py`); `README.md` is auto-generated via `python3 scripts/prep.py sync`.
+LeetCode state lives strictly in `progress/tracker.json` (managed via `scripts/prep.py`); the shared `README.md` is auto-generated via `python3 scripts/prep.py sync`.
+
+For system design and AI, follow the more specific [system-design/AGENTS.md](./system-design/AGENTS.md) and [ai-learning/AGENTS.md](./ai-learning/AGENTS.md). Each track owns its own concept journal and progress file. Do not write system design or AI outcomes into the LeetCode tracker.
 
 ---
 
