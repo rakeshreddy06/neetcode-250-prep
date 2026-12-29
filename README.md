@@ -1,11 +1,23 @@
-# 🎯 NeetCode Sprint — Interview Prep Dashboard
+# 🎯 Engineering Learning — Interview Prep Dashboard
 
-> Auto-generated from [`progress/tracker.json`](./progress/tracker.json) via `python3 scripts/prep.py sync`. Do not hand-edit tables here.
+> Auto-generated from the independent track progress files via `python3 scripts/prep.py sync`. Do not hand-edit tables here.
+
+## 🧭 Learning Tracks
+
+| Track | Learning instructions | Notes | Progress |
+| --- | --- | --- | --- |
+| LeetCode | [Playbook](./AGENTS.md) | Problem notes below | [Tracker](./progress/tracker.json) |
+| System design | [Playbook](./system-design/AGENTS.md) | [Concept journal](./system-design/concept-journal.md) | [9 understood (0 mastered), 0 reviews due](./system-design/progress.json) |
+| AI | [Playbook](./ai-learning/AGENTS.md) | [Concept journal](./ai-learning/concept-journal.md) | [0 understood (0 mastered), 0 reviews due](./ai-learning/progress.json) |
+
+Progress is evidence-based; tracks have independent review schedules.
+
+## 💻 LeetCode Sprint
 
 **Sprint Mode:** 4–6 Week Full-Time Sprint · **2-3 New + 3 Blind Interleaved Reviews / Day** + **1x/Week 45-Min Blind Mock (Sunday)**  
 **Roadmap:** `Backtracking (finish core) → Trees → Graphs → Heaps → Linked Lists → 1D/2D DP → Intervals/Greedy → Two Pointers/Hashing`  
 **Progress:** **26 / 110** sprint target (`7` Easy · `18` Medium · `1` Hard — **73% Med/Hard** · **0** Mastered)  
-**Queue (2026-12-28):** **3** due today · **14** overdue  
+**Queue (2026-12-29):** **5** due today · **17** overdue  
 **First-Try AC Streak:** 🔥 **0** · **Rate:** Tracking started
 
 ## ⚡ Quick Commands
