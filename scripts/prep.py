@@ -8,7 +8,7 @@ Commands:
   python3 scripts/prep.py log <id> <result>  # result: pass | fail | easy-grad | triage-ok | triage-fail
                                              #   optional: --bug <rule_id> --clean <rule_id,...> --date YYYY-MM-DD
   python3 scripts/prep.py retro              # Show sprint stats, first-try AC rate, and active bug focus
-  python3 scripts/prep.py sync               # Regenerate README.md from progress/tracker.json
+  python3 scripts/prep.py sync               # Regenerate README.md from all three progress files
 """
 
 from __future__ import annotations
@@ -266,6 +266,34 @@ def cmd_retro(args: argparse.Namespace) -> None:
         print(f"  - [{r['id']}] {r['label']}: {r['hits']} hits | streak {r['clean_streak']}/3")
 
 
+def render_learning_tracks(today: dt.date) -> str:
+    """Summarize independent tracks without changing the LeetCode tracker."""
+    lines = [
+        "## 🧭 Learning Tracks",
+        "",
+        "| Track | Learning instructions | Notes | Progress |",
+        "| --- | --- | --- | --- |",
+        "| LeetCode | [Playbook](./AGENTS.md) | Problem notes below | [Tracker](./progress/tracker.json) |",
+    ]
+    for folder, label in (("system-design", "System design"), ("ai-learning", "AI")):
+        path = ROOT / folder / "progress.json"
+        links = (
+            f"| {label} | [Playbook](./{folder}/AGENTS.md) | "
+            f"[Concept journal](./{folder}/concept-journal.md) | "
+        )
+        try:
+            topics = json.loads(path.read_text(encoding="utf-8"))["topics"]
+            understood = sum(t["status"] in ("understood", "mastered") for t in topics)
+            mastered = sum(t["status"] == "mastered" for t in topics)
+            due = sum(bool(t.get("next_review")) and t["next_review"] <= today.isoformat() for t in topics)
+            summary = f"{understood} understood ({mastered} mastered), {due} reviews due"
+        except (OSError, ValueError, KeyError, TypeError):
+            summary = "Tracker unavailable"
+        lines.append(links + f"[{summary}](./{folder}/progress.json) |")
+    lines.extend(["", "Progress is evidence-based; tracks have independent review schedules."])
+    return "\n".join(lines)
+
+
 def render_readme(data: dict, today: dt.date | None = None) -> None:
     today = today or dt.date.today()
     probs = data["problems"]
@@ -321,9 +349,13 @@ def render_readme(data: dict, today: dt.date | None = None) -> None:
         f"* [04 — Backtracking](./04-backtracking/README.md) ({topic_counts.get('04-backtracking', 0)} solved)",
     ]
 
-    content = f"""# 🎯 NeetCode Sprint — Interview Prep Dashboard
+    content = f"""# 🎯 Engineering Learning — Interview Prep Dashboard
 
-> Auto-generated from [`progress/tracker.json`](./progress/tracker.json) via `python3 scripts/prep.py sync`. Do not hand-edit tables here.
+> Auto-generated from the independent track progress files via `python3 scripts/prep.py sync`. Do not hand-edit tables here.
+
+{render_learning_tracks(today)}
+
+## 💻 LeetCode Sprint
 
 **Sprint Mode:** 4–6 Week Full-Time Sprint · **{meta['daily_new_target']} New + {meta['daily_review_target']} Blind Interleaved Reviews / Day** + **1x/Week 45-Min Blind Mock ({meta['weekly_mock_day']})**  
 **Roadmap:** `Backtracking (finish core) → Trees → Graphs → Heaps → Linked Lists → 1D/2D DP → Intervals/Greedy → Two Pointers/Hashing`  
