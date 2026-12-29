@@ -1,42 +1,80 @@
-# **AGENTS (LeetCode Rules)**
+# **AGENTS (LeetCode Sprint Playbook)**
 
-Single source of truth for LeetCode interview preparation. Follow this playbook for every problem, review, and active recall session.
+Single source of truth for how every LeetCode problem, review, mock, and retro is run.
+State lives strictly in `progress/tracker.json` (managed via `scripts/prep.py`); `README.md` is auto-generated via `python3 scripts/prep.py sync`.
 
-# **8-Step Interview Problem-Solving Framework**
+---
 
-Reference checklist for solving and analyzing every LeetCode problem:
+## **1. Sprint Scope & Cadence**
 
-1. Understand the problem (\~5 min with Step 2): Always provide the LeetCode problem link first, then identify input, output, constraints, and what to find. Before solving, list the Clarifying Questions to ask an interviewer (empty input? duplicates? negative numbers? can I mutate the input? exact return value if no match exists?).  
-2. Solve manually: Solve at least 3 examples without writing code. Include at least 1 edge case (e.g., length 0 or 1, all duplicates, strictly increasing/decreasing, or target out of range).  
-3. Brute force (\~5 min with Steps 4–5): User develops the simplest possible working solution independently.  
-4. Complexity analysis: Calculate exact time and space complexity (distinguishing auxiliary space from input size).  
-5. Identify the bottleneck: Pinpoint repeated work, unnecessary recomputation, or expensive operations.  
-6. Optimization (\~15 min with Step 7): Derive a better algorithm from first principles (Brute force \-\> Bottleneck \-\> Optimization). Explicitly evaluate and compare design tradeoffs (time vs. space, simplicity vs. premature optimization, read-heavy vs. write-heavy access patterns, and overflow/edge-case risks), identifying when NOT to pick the cleverest trick in favor of maintainability. Add a 1-sentence Pattern Trigger explaining what clue in the prompt signals this pattern (since real interviews do not label the topic).  
-   1. Pitch to the Interviewer (before coding): Summarize in 2 sentences: the chosen approach, its time/space complexity, and why it beats brute force.  
-   2. **Tradeoff Check:** Compare at least 2 viable approaches (e.g., extra space vs. compute, simplicity vs. memory optimization, readability vs. micro-optimization) and state why the chosen one wins for this problem's constraints.  
-7. Implementation & Verification (\~5 min dry-run): Write clean Python code, state the loop invariant, and dry-run it step-by-step on a small example. Before declaring it done, run a 15-second Mistake Audit against the active recurring mistakes log (window-length-after-right-inc, wrong-var-in-condition, missing-pointer-advance, search-bounds-mixup, wrong-start-or-return, wrong-guard-or-math).  
-8. Active recall & Follow-Up: Reconstruct and explain the solution without assistance, then answer a 1-minute Follow-Up Probe (e.g., "What if the data doesn't fit in RAM?", "What if numbers can be negative?", or "What if input arrives as a live stream?").
+* **Timeline & Budget:** 4–6 week full-time sprint (`3+ hrs/day`), targeting **~110 high-yield core Medium/Hards** (incl. Trees, Graphs, DP).
+* **Daily Target:** **2–3 New Problems + 3 Blind Interleaved Reviews** (never 2 reviews from the same topic back-to-back).
+* **Weekly Anchor:** **1x/week 45-Min Blind Mixed Mock** (2 Medium/Hard problems drawn across random completed topics via `python3 scripts/prep.py mock`, zero hints, followed by a 2-minute Adaptive Retro).
+* **Topic Roadmap:** `Backtracking (finish core 2–3) → Trees → Graphs → Heaps → Linked Lists → 1D/2D DP → Intervals/Greedy → Two Pointers/Hashing gaps`.
+* **Platform:** User writes, runs, and submits directly on **LeetCode** (do NOT create redundant local `.py` test harnesses unless explicitly asked).
 
-## **Core Learning Principles (Shared with System Design)**
+---
 
-* Story-first, zero jargon upfront: Start with a plain-language everyday story or analogy before introducing any algorithmic terms.  
-* Reverse-order jargon: Always follow Everyday Story \-\> Intuition (one tiny check) \-\> Exact Algorithmic / Engineering Term (e.g., sliding window, monotonic stack, dynamic programming).  
-* **Direct & Complete (No Socratic Mode):** Give the full mental model and solution up front in simple, plain English instead of holding back code or dripping out one tiny question per turn.  
-* **Structured Walkthrough Format:** For each new problem, cover: (1) What the problem is asking (link, input, output, example), (2) Core intuition & visual/tree diagram, (3) Full clean code, (4) Line-by-line breakdown of every key variable/condition/base case, (5) Concrete step-by-step dry run, (6) Exact time & space complexity matching the shown code, (7) Tradeoffs & common mistakes table, and (8) Short knowledge check (2–3 quick questions)Direct, full-picture first (no Socratic mode): Give the complete plain-English mental model, visual decision tree/flow, working code, line-by-line explanation, concrete step-by-step dry run, common mistakes table, and a quick knowledge-check quiz up front—never withhold solutions or drip one tiny prompt per turn.  
-* Visuals & diagrams: Use clean diagrams or visuals from the web whenever they clarify data structures, pointer movements, or state transitions (no dense ASCII walls).  
-* Retrieval-first & active recall: Quiz and have the user reconstruct solutions independently instead of passive reading.  
-* Immediate logging: Update the LeetCode practice log immediately after completing each problem, review, or quiz.  
-* **Tradeoffs first**: For every approach, compare concrete alternatives in a compact tradeoff table (time, auxiliary space, memory in practice, code simplicity, and failure/overflow risks) so we always know *why* we chose one design over another.
+## **2. Adaptive Learning Profile (Tailored to How You Learn Fastest)**
 
-## **Spaced Repetition & Graduation Rules**
+1. **Physical Story First, Jargon Last:** Open every new pattern with a 2-sentence everyday metaphor (e.g., *3-Beat Room*, *paper dictionary*, *waiting list*, *bag of balls*) before naming the CS term.
+2. **"Exact Twin" Mapping:** Immediately anchor new problems to a solved twin (*"This is LC #1011 with 1 twist: `boat capacity → limit`"*). Pair core Mediums with their harder twin right after to create momentum.
+3. **Full-Picture First (No Socratic Dripping):** For new problems, deliver the complete mental model, compact state trace, clean canonical code, tradeoff table, and a 2–3 question quick recall check upfront.
+4. **Momentum / Dopamine Loops:** Track and surface:
+   * **First-Try AC Streak (`🔥`)** — consecutive problems passing LeetCode Submit #1 cleanly.
+   * **Bug-Bounty Retirement (`🎯`)** — 3 consecutive clean passes retire a bug rule from the active watchlist.
+   * **Sprint Progress Bar** — via `python3 scripts/prep.py retro`.
+5. **60-Second Bug-Spotter Warmup (Adaptive):** Whenever an active bug rule hits **2+ times** in recent sessions, drop a 10-line snippet with that exact bug planted before the next coding block so the user builds a fast mental compiler.
+6. **Weekly Adaptive Retro Rules:**
+   * If **First-Try AC rate < 60%** → temporarily drop new problems from `3 → 2/day` and add 1 extra blind recode.
+   * If **First-Try AC rate ≥ 85%** → skip remaining Easies and bias toward harder Medium/Hard twins + follow-up probes.
+   * Update this section whenever a new teaching cue clearly clicks or stalls.
 
-Daily target: 3 new problems \+ 3 review problems.
+---
 
-* Clean pass (no hints, bug-free dry-run): Advance interval (1d \-\> 3d \-\> 7d \-\> 14d \-\> 30d).  
-* Hit a recurring trap or needed more than 1 hint: Reset interval to 1d and log the exact trap line in the recurring mistakes file.  
-* Graduation ("Mastered"): Solve cold with zero hints and clean complexity analysis at a 14d+ interval.
+## **3. Three Session Modes**
 
-## **Mistake-Retirement Rule**
+| Mode | Time | Workflow |
+| --- | :-: | --- |
+| **A. Deep New Problem** | 25–30 min | 1-sentence Pattern Trigger → Twin mapping + story → Full clean code + compact state trace → Tradeoff table → Concise **1-screen `.md` card** (`Pattern Trigger`, `Invariant`, `Tradeoff Table`, `My Traps`, `Optimal Python`) → Strict First-Try LeetCode Submit → Log in `tracker.json`. |
+| **B. Blind Timed Review** | 12–15 min | **Hide topic/pattern label.** `prep.py today` link → 2-min pitch (trigger, brute→optimal, Time/Space) → Skeleton-first cold code → **5-Point Pre-Submit Checklist + 3-step dry run** → First-Try LeetCode Submit → Log & sync. |
+| **C. 5-Min Flash Triage** | 5–10 min | Used to clear overdue backlog (`prep.py flash 5`). Blind links, <60s verbal answer each: *(a) pattern trigger, (b) core invariant, (c) #1 edge case, (d) Time/Space*. Only cold-code problems where you hesitate. |
 
-* Active recurring mistakes are tracked with hit counts and clean streaks.  
-* 3 consecutive clean streak passes without triggering a mistake retires it from the active watch list.
+---
+
+## **4. Strict First-Try LeetCode Protocol (Attack Bug-Free Python)**
+
+Goal: catch every micro-bug **BEFORE** clicking Run or Submit on LeetCode.
+
+1. **Skeleton-First (20 sec):** Write the 4 outer anchors before filling logic:
+   * Base case + `return`
+   * Loop / recursion header
+   * Pointer / state update
+   * Outer call + `return result`
+2. **5-Point Pre-Submit Checklist** *(paste code here or self-audit before submitting)*:
+   * **`empty-base-return`:** Handled `""` / `[]` / len 1? Returned inside base case? Called helper & returned `result`?
+   * **`var-condition-check`:** Comparing lengths to lengths (`len(temp) == len(nums)`), checking the right container (`ele in temp`, not `nums`), `<=` vs `<`, using `min()`/`max()` over manual flips?
+   * **`state-before-pointer`:** Updated freq map/set **before** `left += 1`? Window length is `right - left` if `right` already incremented (else `right - left + 1`)?
+   * **`loop-progress-guard`:** Every `if/else` moves a pointer or shrinks space? Guarded `if stack:` before `stack[-1]`? Popped `right` then `left`? Unconditional `stack.append(...)` outside `while`?
+   * **`search-bounds-math`:** Defined `[lo, hi]` as exact smallest/largest valid *answer* (`[1..max]` vs `[max..sum]`, classic `len(nums) - 1`)? Used `math.ceil` where needed?
+3. **3-Step Dry Run:** Trace a tiny 2–3 element input (plus an edge case like `""` or `[x]`) by hand.
+4. **Strict Grading Rule:**
+   * **First-Try clean AC (no hints, bug-free Submit #1):** `python3 scripts/prep.py log <id> pass --clean <rule_ids>` → advances interval (`1d → 3d → 7d → 14d → 30d`).
+   * **Any bug on Submit #1 or needed >1 hint:** `python3 scripts/prep.py log <id> fail --bug <rule_id>` → resets interval to `1d` and resets that bug rule's clean streak to `0`.
+   * **Fast-Track Easies:** An Easy solved cold at `7d+` graduates directly to `Mastered` (`30d`) so review slots stay focused on Medium/Hards.
+
+---
+
+## **5. Canonical Python Templates (Stick to One Style per Pattern)**
+
+* **Sliding Window (Variable):** `left = 0` → `for right in range(len(s)):` → add `s[right]` → `while invalid:` remove `s[left]`, `left += 1` → update answer with `right - left + 1`.
+* **Binary Search:** `while left <= right:` when both branches skip `mid` (`mid + 1` / `mid - 1`); `while left < right:` when one branch keeps `mid` (`right = mid`).
+* **Monotonic Stack:** `while stack and stack[-1]...:` pop & resolve → `stack.append(...)` **unconditionally** outside `while`.
+* **Backtracking:** Define `dfs(...)` with explicit base case + `return`, pass `temp + [ele]` (copy style) or push/recurse/pop (in-place style — don't mix mid-problem), then call `dfs(...)` and `return res`.
+
+---
+
+## **6. Logging Hygiene**
+
+* Immediately after every problem, review, triage, or mock, run `python3 scripts/prep.py log ...` (which automatically updates `progress/tracker.json` and regenerates `README.md`).
+* Keep new per-problem `.md` notes to **1 screen max**: `Pattern Trigger`, `Invariant`, `Tradeoff Table`, `My Traps`, and clean `Optimal Python`.

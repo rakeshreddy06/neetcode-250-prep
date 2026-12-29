@@ -1,0 +1,565 @@
+{
+  "meta": {
+    "sprint_goal": 110,
+    "daily_new_target": "2-3",
+    "daily_review_target": 3,
+    "weekly_mock_day": "Sunday",
+    "roadmap": [
+      "01-sliding-window",
+      "02-binary-search",
+      "03-stack",
+      "04-backtracking",
+      "05-trees",
+      "06-graphs",
+      "07-heaps",
+      "08-linked-lists",
+      "09-dp",
+      "10-intervals-greedy",
+      "11-two-pointers-hashing"
+    ],
+    "first_try_ac_streak": 0,
+    "first_try_ac_total": 0,
+    "first_try_attempts": 0,
+    "last_mock_date": null
+  },
+  "bug_rules": [
+    {
+      "id": "empty-base-return",
+      "label": "Empty / 1-item / Return",
+      "check": "Handled \"\" / [] / len 1? Returned inside base case? Called helper & returned result?",
+      "hits": 6,
+      "clean_streak": 0,
+      "retired": false,
+      "seen_in": [
+        1011,
+        3,
+        20,
+        209,
+        155,
+        46
+      ]
+    },
+    {
+      "id": "var-condition-check",
+      "label": "Variable & Condition Sanity",
+      "check": "Comparing lengths to lengths (len(temp) == len(nums)), checking right container (ele in temp), <= vs <, min() over manual flip?",
+      "hits": 6,
+      "clean_streak": 0,
+      "retired": false,
+      "seen_in": [
+        81,
+        3,
+        410,
+        155,
+        150,
+        46
+      ]
+    },
+    {
+      "id": "state-before-pointer",
+      "label": "State-Before-Pointer / Window Length",
+      "check": "Updated freq map/set BEFORE left += 1? Window length is right - left if right already incremented (else + 1)?",
+      "hits": 3,
+      "clean_streak": 0,
+      "retired": false,
+      "seen_in": [
+        424,
+        3,
+        46
+      ]
+    },
+    {
+      "id": "loop-progress-guard",
+      "label": "Loop Progress & Stack Guards",
+      "check": "Every if/else moves a pointer or shrinks space? Checked if stack: before stack[-1]? Popped right then left? Append outside while?",
+      "hits": 6,
+      "clean_streak": 0,
+      "retired": false,
+      "seen_in": [
+        424,
+        81,
+        153,
+        739,
+        20,
+        150
+      ]
+    },
+    {
+      "id": "search-bounds-math",
+      "label": "Search Bounds & Math",
+      "check": "Defined [lo, hi] as exact smallest/largest valid ANSWER (Koko [1..max], Ship/Split [max..sum], Classic n-1)? Used math.ceil where needed?",
+      "hits": 4,
+      "clean_streak": 1,
+      "retired": false,
+      "seen_in": [
+        875,
+        35,
+        410,
+        81
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": 121,
+      "title": "Best Time to Buy and Sell Stock",
+      "slug": "best-time-to-buy-and-sell-stock",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window / Running Min",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-121-best-time-to-buy-and-sell-stock.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-26",
+      "next_review": "2026-12-29",
+      "first_try_history": [
+        true
+      ],
+      "traps": [
+        "Track buy_price = min and profit = max(profit, p - buy_price)"
+      ]
+    },
+    {
+      "id": 219,
+      "title": "Contains Duplicate II",
+      "slug": "contains-duplicate-ii",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window (Fixed)",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-219-contains-duplicate-ii.md",
+      "interval": 7,
+      "last_reviewed": "2026-12-20",
+      "next_review": "2026-12-30",
+      "first_try_history": [],
+      "traps": [
+        "Evict nums[left] when window exceeds k before adding"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Longest Substring Without Repeating Characters",
+      "slug": "longest-substring-without-repeating-characters",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window (Variable)",
+      "difficulty": "Medium",
+      "status": "Learned",
+      "note": "01-sliding-window/lc-3-longest-substring-without-repeating-characters.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-18",
+      "next_review": "2026-12-28",
+      "first_try_history": [],
+      "traps": [
+        "window = set(), not {}",
+        "remove s[left] not left",
+        "longest = 0"
+      ]
+    },
+    {
+      "id": 424,
+      "title": "Longest Repeating Character Replacement",
+      "slug": "longest-repeating-character-replacement",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window (Variable + Freq Map)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-424-longest-repeating-character-replacement.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-18",
+      "next_review": "2026-12-28",
+      "first_try_history": [],
+      "traps": [
+        "Add s[right] to mem FIRST",
+        "Decrement mem[s[left]] BEFORE left += 1"
+      ]
+    },
+    {
+      "id": 567,
+      "title": "Permutation in String",
+      "slug": "permutation-in-string",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window (Fixed + Freq Map)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-567-permutation-in-string.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-20",
+      "first_try_history": [],
+      "traps": [
+        "Delete key or compare fixed-size 26-array when count drops to 0"
+      ]
+    },
+    {
+      "id": 209,
+      "title": "Minimum Size Subarray Sum",
+      "slug": "minimum-size-subarray-sum",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window (Variable \u2014 Minimize)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-209-minimum-size-subarray-sum.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-20",
+      "first_try_history": [],
+      "traps": [
+        "Init min_length = float('inf'); return 0 if unchanged"
+      ]
+    },
+    {
+      "id": 658,
+      "title": "Find K Closest Elements",
+      "slug": "find-k-closest-elements",
+      "topic": "01-sliding-window",
+      "pattern": "Sliding Window / Two Pointers",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "01-sliding-window/lc-658-find-k-closest-elements.md",
+      "interval": 7,
+      "last_reviewed": "2026-12-20",
+      "next_review": "2026-12-30",
+      "first_try_history": [],
+      "traps": [
+        "Shrink from the farther end until window size == k"
+      ]
+    },
+    {
+      "id": 704,
+      "title": "Binary Search",
+      "slug": "binary-search",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Classic)",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "02-binary-search/lc-704-binary-search.md",
+      "interval": 7,
+      "last_reviewed": "2026-12-20",
+      "next_review": "2026-12-27",
+      "first_try_history": [],
+      "traps": [
+        "right = len(nums) - 1, while left <= right"
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Search Insert Position",
+      "slug": "search-insert-position",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Lower Bound)",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "02-binary-search/lc-35-search-insert-position.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-24",
+      "next_review": "2026-12-28",
+      "first_try_history": [],
+      "traps": [
+        "Return left when loop finishes without exact match"
+      ]
+    },
+    {
+      "id": 69,
+      "title": "Sqrt(x)",
+      "slug": "sqrtx",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search on the Answer",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "02-binary-search/lc-69-sqrtx.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-21",
+      "next_review": "2026-12-24",
+      "first_try_history": [],
+      "traps": [
+        "Last YES: save res = mid when mid * mid <= x"
+      ]
+    },
+    {
+      "id": 374,
+      "title": "Guess Number Higher or Lower",
+      "slug": "guess-number-higher-or-lower",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Interactive API)",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "02-binary-search/lc-374-guess-number-higher-or-lower.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-18",
+      "first_try_history": [],
+      "traps": [
+        "guess(mid) == -1 means mid is too HIGH -> right = mid - 1"
+      ]
+    },
+    {
+      "id": 74,
+      "title": "Search a 2D Matrix",
+      "slug": "search-a-2d-matrix",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Virtual 1D Index)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-74-search-a-2d-matrix.md",
+      "interval": 7,
+      "last_reviewed": "2026-12-21",
+      "next_review": "2026-12-31",
+      "first_try_history": [],
+      "traps": [
+        "r, c = mid // cols, mid % cols"
+      ]
+    },
+    {
+      "id": 153,
+      "title": "Find Minimum in Rotated Sorted Array",
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Rotated / Squeeze to 1)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-153-find-minimum-in-rotated-sorted-array.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-18",
+      "next_review": "2026-12-24",
+      "first_try_history": [],
+      "traps": [
+        "Compare nums[mid] > nums[right] with while left < right and right = mid"
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Search in Rotated Sorted Array",
+      "slug": "search-in-rotated-sorted-array",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Rotated / Clean Half)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-33-search-in-rotated-sorted-array.md",
+      "interval": 7,
+      "last_reviewed": "2026-12-20",
+      "next_review": "2026-12-27",
+      "first_try_history": [],
+      "traps": [
+        "Left half check uses <= (nums[left] <= nums[mid])"
+      ]
+    },
+    {
+      "id": 81,
+      "title": "Search in Rotated Sorted Array II",
+      "slug": "search-in-rotated-sorted-array-ii",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search (Rotated + Duplicates)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-81-search-in-rotated-sorted-array-ii.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-18",
+      "next_review": "2026-12-20",
+      "first_try_history": [],
+      "traps": [
+        "If nums[left] == nums[mid] == nums[right], shrink both ends by 1"
+      ]
+    },
+    {
+      "id": 981,
+      "title": "Time Based Key-Value Store",
+      "slug": "time-based-key-value-store",
+      "topic": "02-binary-search",
+      "pattern": "HashMap + Binary Search (Last Valid)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-981-time-based-key-value-store.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-23",
+      "first_try_history": [],
+      "traps": [
+        "Search for last timestamp <= query; return '' if none"
+      ]
+    },
+    {
+      "id": 875,
+      "title": "Koko Eating Bananas",
+      "slug": "koko-eating-bananas",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search on the Answer",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-875-koko-eating-bananas.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-20",
+      "first_try_history": [],
+      "traps": [
+        "Range [1..max(piles)]",
+        "Use math.ceil(p / speed)"
+      ]
+    },
+    {
+      "id": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "slug": "capacity-to-ship-packages-within-d-days",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search on the Answer",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "02-binary-search/lc-1011-capacity-to-ship-packages-within-d-days.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-17",
+      "next_review": "2026-12-20",
+      "first_try_history": [],
+      "traps": [
+        "Range [max(weights)..sum(weights)]",
+        "Start day = 1"
+      ]
+    },
+    {
+      "id": 410,
+      "title": "Split Array Largest Sum",
+      "slug": "split-array-largest-sum",
+      "topic": "02-binary-search",
+      "pattern": "Binary Search on the Answer",
+      "difficulty": "Hard",
+      "status": "Solved",
+      "note": "02-binary-search/lc-410-split-array-largest-sum.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-28",
+      "next_review": "2026-12-31",
+      "first_try_history": [],
+      "traps": [
+        "Twin of LC #1011; start total_splits = 1, compare total_splits <= k"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Valid Parentheses",
+      "slug": "valid-parentheses",
+      "topic": "03-stack",
+      "pattern": "Stack (LIFO Matching)",
+      "difficulty": "Easy",
+      "status": "Solved",
+      "note": "03-stack/lc-20-valid-parentheses.md",
+      "interval": 3,
+      "last_reviewed": "2026-12-26",
+      "next_review": "2026-12-29",
+      "first_try_history": [
+        false
+      ],
+      "traps": [
+        "if ch in opened (not while/not stack)",
+        "guard if stack before pop",
+        "return not stack"
+      ]
+    },
+    {
+      "id": 155,
+      "title": "Min Stack",
+      "slug": "min-stack",
+      "topic": "03-stack",
+      "pattern": "Stack (Pair [val, curr_min])",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "03-stack/lc-155-min-stack.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-26",
+      "next_review": "2026-12-27",
+      "first_try_history": [
+        false
+      ],
+      "traps": [
+        "Use min(val, stack[-1][1]) instead of manual flipped > / >="
+      ]
+    },
+    {
+      "id": 739,
+      "title": "Daily Temperatures",
+      "slug": "daily-temperatures",
+      "topic": "03-stack",
+      "pattern": "Stack (Monotonic Decreasing)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "03-stack/lc-739-daily-temperatures.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-24",
+      "next_review": "2026-12-26",
+      "first_try_history": [],
+      "traps": [
+        "stack.append(...) unconditionally AFTER while loop"
+      ]
+    },
+    {
+      "id": 150,
+      "title": "Evaluate Reverse Polish Notation",
+      "slug": "evaluate-reverse-polish-notation",
+      "topic": "03-stack",
+      "pattern": "Stack (Postfix Eval)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": "03-stack/lc-150-evaluate-reverse-polish-notation.md",
+      "interval": 1,
+      "last_reviewed": "2026-12-25",
+      "next_review": "2026-12-27",
+      "first_try_history": [],
+      "traps": [
+        "Pop right THEN left for - and /; use int(left / right) to truncate toward 0"
+      ]
+    },
+    {
+      "id": 78,
+      "title": "Subsets",
+      "slug": "subsets",
+      "topic": "04-backtracking",
+      "pattern": "Backtracking (Subsets)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": null,
+      "interval": 1,
+      "last_reviewed": "2026-12-27",
+      "next_review": "2026-12-29",
+      "first_try_history": [],
+      "traps": [
+        "Append path.copy() (or pass path + [nums[i]])"
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Combination Sum",
+      "slug": "combination-sum",
+      "topic": "04-backtracking",
+      "pattern": "Backtracking (Unbounded Reuse)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": null,
+      "interval": 1,
+      "last_reviewed": "2026-12-27",
+      "next_review": "2026-12-29",
+      "first_try_history": [],
+      "traps": [
+        "Recurse with i (not i + 1) to reuse the same candidate"
+      ]
+    },
+    {
+      "id": 46,
+      "title": "Permutations",
+      "slug": "permutations",
+      "topic": "04-backtracking",
+      "pattern": "Backtracking (Copy-list Permutations)",
+      "difficulty": "Medium",
+      "status": "Solved",
+      "note": null,
+      "interval": 1,
+      "last_reviewed": "2026-12-28",
+      "next_review": "2026-12-29",
+      "first_try_history": [
+        false
+      ],
+      "traps": [
+        "len(temp) == len(nums)",
+        "if ele in temp:",
+        "return inside base case",
+        "pass dfs(temp + [ele]) without overwriting temp",
+        "call dfs([]) and return result"
+      ]
+    }
+  ]
+}
