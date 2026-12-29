@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "track": "system-design",
+  "review_intervals_days": [
+    1,
+    3,
+    7,
+    14,
+    30
+  ],
+  "next_focus": "How clients reach a backup load balancer after the active balancer fails",
+  "topics": [
+    {
+      "id": "storage-capacity",
+      "topic": "Storage capacity",
+      "status": "understood",
+      "evidence": "Recognized that YouTube's video collection is too large for a phone.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Distinguish storage from memory and disk throughput."
+    },
+    {
+      "id": "processing-capacity",
+      "topic": "Processing capacity",
+      "status": "understood",
+      "evidence": "Identified limited server processing capacity despite unlimited storage.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Identify CPU versus network and disk bottlenecks in streaming."
+    },
+    {
+      "id": "throughput-backlog",
+      "topic": "Throughput and backlog",
+      "status": "understood",
+      "evidence": "Calculated 500 waiting requests after 10 seconds at 150 arrivals/s and 100 completions/s.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Explain latency and queue growth under varying arrival rates."
+    },
+    {
+      "id": "horizontal-scaling",
+      "topic": "Horizontal scaling",
+      "status": "understood",
+      "evidence": "Proposed adding servers to increase processing capacity.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Identify workloads that cannot scale linearly."
+    },
+    {
+      "id": "round-robin",
+      "topic": "Round Robin load balancing",
+      "status": "understood",
+      "evidence": "Proposed alternating odd and even requests between two servers.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Explain limitations with different request costs."
+    },
+    {
+      "id": "weighted-round-robin",
+      "topic": "Weighted Round Robin",
+      "status": "understood",
+      "evidence": "Proposed weight-based routing for unequal capacity; correctly identified 75% routed to crashed server under 1:3 weights.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Calculate the actual allocated requests and utilization for unequal rates."
+    },
+    {
+      "id": "health-checks",
+      "topic": "Health checks and monitoring overhead",
+      "status": "understood",
+      "evidence": "Proposed periodic health checks and identified that excessive checks could overwhelm the system.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Explain consecutive-failure thresholds, recovery thresholds and detection delay."
+    },
+    {
+      "id": "single-point-of-failure",
+      "topic": "Single point of failure",
+      "status": "understood",
+      "evidence": "Recognized that a failed sole load balancer makes the system unavailable despite healthy backends.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Identify hidden shared dependencies."
+    },
+    {
+      "id": "redundancy",
+      "topic": "Redundancy",
+      "status": "understood",
+      "evidence": "Proposed adding a backup load balancer.",
+      "recorded_on": "2026-12-29",
+      "last_review": null,
+      "next_review": "2026-12-30",
+      "interval_days": 1,
+      "gaps": "Explain client failover and active-passive routing; not yet demonstrated."
+    }
+  ],
+  "mock_interviews": []
+}
