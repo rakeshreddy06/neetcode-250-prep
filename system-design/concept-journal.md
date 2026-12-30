@@ -19,3 +19,11 @@ Only concepts demonstrated in tutoring are included. These notes consolidate und
 - **Health checks:** Periodic probes help detect unavailable backends. Excessively frequent checks consume CPU and bandwidth, so failure-detection speed trades off against monitoring overhead. A transient failed probe is not proof of a crash.
 - **Single point of failure:** A sole load balancer can make an otherwise healthy backend fleet unreachable. Service availability depends on critical dependencies, not simply the count of healthy servers.
 - **Redundancy:** A backup load balancer provides another possible path if the primary fails. Redundant hardware is insufficient by itself: traffic must be able to reach the backup. Routing/failover remains the next concept to investigate.
+
+## Retries and distributed coordination
+
+- **Idempotency keys:** A retry can repeat a successful operation whose response was lost. Reuse a client-generated payment ID for retries, and use a new ID for a new payment. Persist the result so a completed retry can return it without charging again. Retaining keys consumes storage; retention must cover the retry window.
+- **Race conditions and locking:** Two servers can both observe an absent payment ID before either writes it. A shared lock can serialize conflicting work. A global lock limits throughput; at 10 ms per operation it permits only 100 operations/s, so 10,000 arrivals/s create a backlog of 9,900/s.
+- **Fine-grained locking:** Independent payment IDs can progress concurrently, like separate hotel rooms. Only conflicting operations need serialization; shared account balances may require additional protection.
+- **Distributed coordination:** Local RAM locks are invisible to other servers. A shared database can coordinate ownership using a unique payment ID and atomic insertion. Concurrent duplicate inserts cannot both commit; a contender may wait for the first transaction. Lock acquisition alone does not guarantee exactly-once external payment execution.
+- **Lock TTL (lease):** A committed lock record can survive its owner's crash. An expiration timestamp and atomic conditional takeover allow recovery rather than indefinite blocking. Expiration alone is not a correctness guarantee; safe recovery requires additional safeguards. Lease-overlap reasoning remains to be explored.
