@@ -8,7 +8,7 @@
     14,
     30
   ],
-  "next_focus": "How clients reach a backup load balancer after the active balancer fails",
+  "next_focus": "Recover abandoned PROCESSING reservations after a consumer crash: derive safe lease/TTL takeover and retry behavior",
   "topics": [
     {
       "id": "storage-capacity",
@@ -108,6 +108,83 @@
       "next_review": "2026-12-30",
       "interval_days": 1,
       "gaps": "Explain client failover and active-passive routing; not yet demonstrated."
+    },
+    {
+      "id": "message-queues",
+      "topic": "Message queues and producer–consumer decoupling",
+      "status": "understood",
+      "evidence": "Calculated 4,000 pending orders after 10 seconds at 1,000 arrivals/s and 600 completions/s; recognized RAM loss on restart, disk persistence, and continued order acceptance while the consumer is down.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Explain durable enqueue confirmation, queue capacity, backpressure and sustained overload."
+    },
+    {
+      "id": "consumer-scaling",
+      "topic": "Consumer scaling and backlog drain",
+      "status": "understood",
+      "evidence": "Independently wrote 4000 + 1000*n = 1200*n for two 600 orders/s consumers and ongoing 1,000 orders/s arrivals; tutor solved n = 20 seconds.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Independently calculate drain time for changed rates and explain shared bottlenecks."
+    },
+    {
+      "id": "message-acknowledgments",
+      "topic": "Message acknowledgment and redelivery",
+      "status": "understood",
+      "evidence": "Proposed deleting the message only after ACK; correctly chose to ACK without charging again when the payment is already recorded as PAID.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Explain redelivery after missing ACK and compare delivery guarantees independently."
+    },
+    {
+      "id": "idempotency-keys",
+      "topic": "Idempotency keys and retries",
+      "status": "understood",
+      "evidence": "Identified reusing an idempotency key for retries; interactive simulation used five attempts across two unique keys. Needed explanation of the crash window between external charge and local PAID update.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Explain operation vs attempt, stable key reuse, provider-side atomic enforcement and key retention; revisit external payment crash window."
+    },
+    {
+      "id": "race-conditions",
+      "topic": "Concurrent duplicate processing and race conditions",
+      "status": "understood",
+      "evidence": "Identified the database was not updated when concurrent requests both read a missing payment ID.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Explain check-then-act race under concurrent execution and why a read alone does not reserve ownership."
+    },
+    {
+      "id": "atomic-reservations",
+      "topic": "Atomic reservation using a unique primary key",
+      "status": "understood",
+      "evidence": "Recognized a second consumer must not charge when status is PROCESSING and that both simultaneous inserts using the same primary key cannot succeed.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Explain unique constraint and transaction commit behavior; distinguish reservation from exactly-once external side effects."
+    },
+    {
+      "id": "abandoned-reservation-recovery",
+      "topic": "Recovery from abandoned reservations",
+      "status": "learning",
+      "evidence": "Reached the scenario where a consumer reserves PAY_101 as PROCESSING, crashes before charging, and another consumer skips it. Learner has not yet answered the recovery question.",
+      "recorded_on": "2027-01-02",
+      "last_review": null,
+      "next_review": "2027-01-03",
+      "interval_days": 1,
+      "gaps": "Derive recovery using leases/TTL and conditional takeover; reason about slow or revived owners, fencing, and provider-side idempotency."
     }
   ],
   "mock_interviews": []
