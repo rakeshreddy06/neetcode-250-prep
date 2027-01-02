@@ -7,7 +7,7 @@
 | Track | Learning instructions | Notes | Progress |
 | --- | --- | --- | --- |
 | LeetCode | [Playbook](./AGENTS.md) | Problem notes below | [Tracker](./progress/tracker.json) |
-| System design | [Playbook](./system-design/AGENTS.md) | [Concept journal](./system-design/concept-journal.md) | [9 understood (0 mastered), 9 reviews due](./system-design/progress.json) |
+| System design | [Playbook](./system-design/AGENTS.md) | [Concept journal](./system-design/concept-journal.md) | [15 understood (0 mastered), 9 reviews due](./system-design/progress.json) |
 | AI | [Playbook](./ai-learning/AGENTS.md) | [Concept journal](./ai-learning/concept-journal.md) | [0 understood (0 mastered), 0 reviews due](./ai-learning/progress.json) |
 
 Progress is evidence-based; tracks have independent review schedules.
@@ -17,7 +17,7 @@ Progress is evidence-based; tracks have independent review schedules.
 **Sprint Mode:** 4–6 Week Full-Time Sprint · **2-3 New + 3 Blind Interleaved Reviews / Day** + **1x/Week 45-Min Blind Mock (Sunday)**  
 **Roadmap:** `Backtracking (finish core) → Trees → Graphs → Heaps → Linked Lists → 1D/2D DP → Intervals/Greedy → Two Pointers/Hashing`  
 **Progress:** **27 / 110** sprint target (`7` Easy · `19` Medium · `1` Hard — **74% Med/Hard** · **0** Mastered)  
-**Queue (2027-01-01):** **3** due today · **23** overdue  
+**Queue (2027-01-02):** **1** due today · **26** overdue  
 **First-Try AC Streak:** 🔥 **0** · **Rate:** Tracking started
 
 ## ⚡ Quick Commands
