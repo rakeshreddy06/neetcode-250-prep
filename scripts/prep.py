@@ -5,7 +5,7 @@ Commands:
   python3 scripts/prep.py today              # Show 3 blind interleaved reviews for today
   python3 scripts/prep.py flash [N]          # Show N blind overdue problems for 5-min flash triage
   python3 scripts/prep.py mock               # Draw 2 blind problems from different topics
-  python3 scripts/prep.py log <id> <result>  # result: pass | fail | easy-grad | triage-ok | triage-fail
+  python3 scripts/prep.py log <id> <result>  # result: pass | fail | easy-grad | triage-ok | triage-fail | practice
                                              #   optional: --bug <rule_id> --clean <rule_id,...> --date YYYY-MM-DD
   python3 scripts/prep.py retro              # Show sprint stats, first-try AC rate, and active bug focus
   python3 scripts/prep.py sync               # Regenerate README.md from all three progress files
@@ -104,12 +104,18 @@ def pick_interleaved(candidates: list[dict], count: int) -> list[dict]:
     return picked
 
 
+def reviewed_on(p: dict, day: str) -> bool:
+    return p.get("last_reviewed") == day or any(
+        item["date"] == day for item in p.get("practice_history", [])
+    )
+
+
 def cmd_today(args: argparse.Namespace) -> None:
     data = load_data()
     today = parse_date(args.date)
     due = [
         p for p in data["problems"]
-        if p["status"] != "Mastered" and p["next_review"] <= today.isoformat()
+        if p["status"] != "Mastered" and not reviewed_on(p, today.isoformat()) and p["next_review"] <= today.isoformat()
     ]
     print(f"=== Blind Review Queue ({today.isoformat()}) ===")
     print(f"Due/overdue pool: {len(due)} problems\n")
@@ -130,13 +136,13 @@ def cmd_flash(args: argparse.Namespace) -> None:
     today = parse_date(args.date)
     overdue = [
         p for p in data["problems"]
-        if p["status"] != "Mastered" and p["next_review"] < today.isoformat()
+        if p["status"] != "Mastered" and not reviewed_on(p, today.isoformat()) and p["next_review"] < today.isoformat()
     ]
     # Include due today if overdue pool is smaller than N
     if len(overdue) < args.n:
         due_today = [
             p for p in data["problems"]
-            if p["status"] != "Mastered" and p["next_review"] == today.isoformat()
+            if p["status"] != "Mastered" and not reviewed_on(p, today.isoformat()) and p["next_review"] == today.isoformat()
         ]
         overdue.extend(due_today)
 
@@ -180,6 +186,22 @@ def cmd_log(args: argparse.Namespace) -> None:
         sys.exit(f"Problem LC #{args.id} not found in tracker.json")
 
     result = args.result
+    if result == "practice":
+        # A coached/user-confirmed session is not a graded submission.
+        day = today.isoformat()
+        history = prob.setdefault("practice_history", [])
+        if not any(item["date"] == day for item in history):
+            history.append({"date": day, "evidence": args.evidence or "Ungraded learning/review"})
+            history.sort(key=lambda item: item["date"])
+        if day >= prob["last_reviewed"]:
+            prob["last_reviewed"] = day
+            # Prevent same-day repetition; do not award an interval increase.
+            prob["next_review"] = max(prob["next_review"], (today + dt.timedelta(days=1)).isoformat())
+        save_data(data)
+        render_readme(data, today)
+        print(f"Logged LC #{prob['id']} ungraded practice on {day}; next_review={prob['next_review']}")
+        return
+
     prob["last_reviewed"] = today.isoformat()
 
     if result == "pass":
@@ -306,8 +328,8 @@ def render_readme(data: dict, today: dt.date | None = None) -> None:
     hard = sum(1 for p in probs if p["difficulty"] == "Hard")
     mastered = sum(1 for p in probs if p["status"] == "Mastered")
     med_hard_pct = round((med + hard) * 100 / total) if total else 0
-    overdue = sum(1 for p in probs if p["status"] != "Mastered" and p["next_review"] < today.isoformat())
-    due_today = sum(1 for p in probs if p["status"] != "Mastered" and p["next_review"] == today.isoformat())
+    overdue = sum(1 for p in probs if p["status"] != "Mastered" and not reviewed_on(p, today.isoformat()) and p["next_review"] < today.isoformat())
+    due_today = sum(1 for p in probs if p["status"] != "Mastered" and not reviewed_on(p, today.isoformat()) and p["next_review"] == today.isoformat())
 
     attempts = meta["first_try_attempts"]
     ac = meta["first_try_ac_total"]
@@ -370,7 +392,7 @@ python3 scripts/prep.py today      # 3 blind interleaved reviews (topics hidden)
 python3 scripts/prep.py flash 5    # 5-min blind flash triage on overdue backlog
 python3 scripts/prep.py mock       # Draw 2 blind Medium/Hard problems for weekly mock
 python3 scripts/prep.py retro      # Progress bar, First-Try AC rate & top active bugs
-python3 scripts/prep.py log <id> <pass|fail|triage-ok|triage-fail|easy-grad> [--bug id] [--clean id]
+python3 scripts/prep.py log <id> <pass|fail|triage-ok|triage-fail|easy-grad|practice> [--bug id] [--clean id]
 ```
 
 See [PATTERN-TRIGGERS.md](./PATTERN-TRIGGERS.md) for the 1-page problem → pattern router and [AGENTS.md](./AGENTS.md) for the full sprint playbook & adaptive learning profile.
@@ -424,10 +446,11 @@ def main() -> None:
 
     p_log = sub.add_parser("log")
     p_log.add_argument("id", type=int)
-    p_log.add_argument("result", choices=["pass", "fail", "easy-grad", "triage-ok", "triage-fail"])
+    p_log.add_argument("result", choices=["pass", "fail", "easy-grad", "triage-ok", "triage-fail", "practice"])
     p_log.add_argument("--bug", help="Comma-separated bug rule IDs hit")
     p_log.add_argument("--clean", help="Comma-separated bug rule IDs passed cleanly")
     p_log.add_argument("--date", help="YYYY-MM-DD override")
+    p_log.add_argument("--evidence", help="Evidence note for ungraded practice")
     p_log.set_defaults(func=cmd_log)
 
     p_retro = sub.add_parser("retro")
