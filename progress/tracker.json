@@ -183,11 +183,17 @@
       "status": "Solved",
       "note": "01-sliding-window/lc-567-permutation-in-string.md",
       "interval": 3,
-      "last_reviewed": "2026-12-17",
-      "next_review": "2026-12-20",
+      "last_reviewed": "2027-01-01",
+      "next_review": "2027-01-02",
       "first_try_history": [],
       "traps": [
         "Delete key or compare fixed-size 26-array when count drops to 0"
+      ],
+      "practice_history": [
+        {
+          "date": "2027-01-01",
+          "evidence": "Reviewed code and complexity with guidance; user confirmed completed; no submission evidence"
+        }
       ]
     },
     {
@@ -285,11 +291,17 @@
       "status": "Solved",
       "note": "02-binary-search/lc-374-guess-number-higher-or-lower.md",
       "interval": 1,
-      "last_reviewed": "2026-12-17",
-      "next_review": "2026-12-18",
+      "last_reviewed": "2026-12-31",
+      "next_review": "2027-01-01",
       "first_try_history": [],
       "traps": [
         "guess(mid) == -1 means mid is too HIGH -> right = mid - 1"
+      ],
+      "practice_history": [
+        {
+          "date": "2026-12-31",
+          "evidence": "Independent implementation logically correct; time and space complexity corrected with coaching; no submission evidence"
+        }
       ]
     },
     {
@@ -440,8 +452,8 @@
       "status": "Solved",
       "note": "03-stack/lc-20-valid-parentheses.md",
       "interval": 3,
-      "last_reviewed": "2026-12-26",
-      "next_review": "2026-12-29",
+      "last_reviewed": "2026-12-31",
+      "next_review": "2027-01-01",
       "first_try_history": [
         false
       ],
@@ -449,6 +461,12 @@
         "if ch in opened (not while/not stack)",
         "guard if stack before pop",
         "return not stack"
+      ],
+      "practice_history": [
+        {
+          "date": "2026-12-31",
+          "evidence": "Corrected opening/closing bracket control flow with guidance; complexity understood; no submission evidence"
+        }
       ]
     },
     {
@@ -514,11 +532,17 @@
       "status": "Solved",
       "note": null,
       "interval": 1,
-      "last_reviewed": "2026-12-27",
-      "next_review": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "next_review": "2026-12-31",
       "first_try_history": [],
       "traps": [
         "Append path.copy() (or pass path + [nums[i]])"
+      ],
+      "practice_history": [
+        {
+          "date": "2026-12-30",
+          "evidence": "User wrote Subsets I code; logically reviewed, no submission evidence"
+        }
       ]
     },
     {
@@ -548,8 +572,8 @@
       "status": "Solved",
       "note": null,
       "interval": 1,
-      "last_reviewed": "2026-12-28",
-      "next_review": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "next_review": "2026-12-31",
       "first_try_history": [
         false
       ],
@@ -559,6 +583,37 @@
         "return inside base case",
         "pass dfs(temp + [ele]) without overwriting temp",
         "call dfs([]) and return result"
+      ],
+      "practice_history": [
+        {
+          "date": "2026-12-30",
+          "evidence": "User wrote Permutations I code; logically reviewed, no submission evidence"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "title": "Permutations II",
+      "slug": "permutations-ii",
+      "topic": "04-backtracking",
+      "pattern": "Backtracking (Duplicate Branch Pruning)",
+      "difficulty": "Medium",
+      "status": "Learned",
+      "note": null,
+      "interval": 1,
+      "last_reviewed": "2026-12-31",
+      "next_review": "2027-01-01",
+      "first_try_history": [],
+      "traps": [
+        "Track indices, not values; sort before checking identical neighbors",
+        "Distinguish sibling duplicate branches from valid deeper-level selections",
+        "Copy completed path, return at base case, undo choice and invoke DFS"
+      ],
+      "practice_history": [
+        {
+          "date": "2026-12-31",
+          "evidence": "Guided duplicate-pruning discovery and correct implementation by inspection; no submission evidence"
+        }
       ]
     }
   ]
