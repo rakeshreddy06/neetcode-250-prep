@@ -102,3 +102,11 @@ Record only observed learning outcomes and actual user-reported or verified Leet
 
 * Immediately after every problem, review, triage, or mock, run `python3 scripts/prep.py log ...` (which automatically updates `progress/tracker.json` and regenerates `README.md`).
 * Keep new per-problem `.md` notes to **1 screen max**: `Pattern Trigger`, `Invariant`, `Tradeoff Table`, `My Traps`, and clean `Optimal Python`.
+
+### Review reconciliation and durable logging
+
+* At session start and before each review selection, check the current GitHub tracker and the recent learning conversations, including other chats. Reconcile confirmed missing outcomes by LeetCode ID and actual session date (user's local timezone). Prefer evidence over assumptions; never invent acceptance, hints, completion, or dates.
+* Use `python3 scripts/prep.py log <id> practice --date YYYY-MM-DD --evidence "..."` for coached, partial-but-meaningful, or user-confirmed practice without verified submission grading. This records dated evidence, does not modify first-try statistics, does not promote status or increase intervals, and prevents another automatic review that day. Mark newly learned problems `Learned` until the existing grading requirements are met.
+* For a genuinely graded review, keep the existing submission and triage rules. Do not let an ungraded practice event overwrite a later graded session or count it twice. When evidence is unclear, flag it rather than assign a grade.
+* Immediately persist the outcome and regenerated dashboard in GitHub before moving to another problem. When GitHub is unavailable, explicitly report the pending sync; on reconnection, reconcile before selecting new reviews. Read back the committed tracker to verify the update.
+* Exclude problems already practiced or reviewed on the same local calendar day from automatic review and flash queues, unless the learner explicitly requests an intentional repeat. Maintain blind interleaving and do not disclose topic labels. Do not treat a stale tracker as proof that today's practice did not occur.
